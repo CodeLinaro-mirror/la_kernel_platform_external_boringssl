@@ -636,25 +636,14 @@ OPENSSL_EXPORT int SSL_version(const SSL *ssl);
 // SSL_OP_NO_TICKET disables session ticket support (RFC 5077).
 #define SSL_OP_NO_TICKET 0x00004000L
 
-// SSL_OP_CIPHER_SERVER_PREFERENCE configures servers to select ciphers and
-// ECDHE curves according to the server's preferences instead of the
-// client's.
+// SSL_OP_CIPHER_SERVER_PREFERENCE configures servers to select ciphers
+// according to the server's preferences instead of the client's.
 #define SSL_OP_CIPHER_SERVER_PREFERENCE 0x00400000L
 
 // SSL_OP_ALL is the set of options that are enabled by default. It is safe, but
 // not necessary, to pass this value to `SSL_CTX_set_options`.
 // TODO(crbug.com/41393419): Disable SSL_OP_LEGACY_SERVER_CONNECT by default.
 #define SSL_OP_ALL SSL_OP_LEGACY_SERVER_CONNECT
-
-// The following flags toggle individual protocol versions. This is deprecated.
-// Use `SSL_CTX_set_min_proto_version` and `SSL_CTX_set_max_proto_version`
-// instead.
-#define SSL_OP_NO_TLSv1 0x04000000L
-#define SSL_OP_NO_TLSv1_2 0x08000000L
-#define SSL_OP_NO_TLSv1_1 0x10000000L
-#define SSL_OP_NO_TLSv1_3 0x20000000L
-#define SSL_OP_NO_DTLSv1 SSL_OP_NO_TLSv1
-#define SSL_OP_NO_DTLSv1_2 SSL_OP_NO_TLSv1_2
 
 // SSL_CTX_set_options enables all options set in `options` (which should be one
 // or more of the `SSL_OP_*` values, ORed together) in `ctx`. It returns a
@@ -2755,7 +2744,7 @@ OPENSSL_EXPORT int SSL_set1_group_ids(SSL *ssl, const uint16_t *group_ids,
 // that the corresponding group has equal preference with the next member of the
 // list of groups being configured. Assigning equal preference to a range of
 // consecutively listed groups allows a server to partially respect the
-// client's preferences when `SSL_OP_CIPHER_SERVER_PREFERENCE` is enabled.
+// client's preferences.
 #define SSL_GROUP_FLAG_EQUAL_PREFERENCE_WITH_NEXT 0x01
 
 // SSL_CTX_set1_group_ids_with_flags sets the preferred groups for `ctx` to
@@ -3527,7 +3516,7 @@ OPENSSL_EXPORT int SSL_CTX_set_tlsext_servername_arg(SSL_CTX *ctx, void *arg);
 // the session cache between different domains.
 //
 // TODO(davidben): Should other settings change after this call?
-OPENSSL_EXPORT SSL_CTX *SSL_set_SSL_CTX(SSL *ssl, SSL_CTX *ctx);
+OPENSSL_EXPORT SSL_CTX *SSL_set_SSL_CTX(SSL *ssl, const SSL_CTX *ctx);
 
 
 // Application-layer protocol negotiation.
