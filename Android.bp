@@ -908,6 +908,7 @@ rust_defaults {
         // [POC: vikramgaur@, bug component id: 1424296]
         "//tools/security/remote_provisioning/hwtrust",
         "//system/software_defined_vehicle/platform/init_open_dice",
+        "//system/software_defined_vehicle/middleware/service_discovery/vvmtruststore",
     ],
     srcs: [
         "src/rust/bssl-sys/src/lib.rs",
