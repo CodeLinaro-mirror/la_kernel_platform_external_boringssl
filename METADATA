@@ -1,9 +1,16 @@
 name: "boringssl"
 description: "BoringSSL is a fork of OpenSSL that is designed to meet Google's needs."
 third_party {
-  url {
-    type: HOMEPAGE
+  homepage: "https://boringssl.googlesource.com/boringssl"
+  identifier {
+    type: "Git"
     value: "https://boringssl.googlesource.com/boringssl"
+    version: "a003590712db258f80de823b660ee788589c98cf"
+  }
+  last_upgrade_date {
+    year: 2026
+    month: 11
+    day: 26
   }
   license_type: NOTICE
   security: {
