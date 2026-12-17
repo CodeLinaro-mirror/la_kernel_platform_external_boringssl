@@ -395,7 +395,7 @@ cc_library_static {
         "//libcore",
         "//packages/modules/adb",
         "//packages/modules/AdServices:__subpackages__",
-        "//packages/modules/DnsResolver/tests:__subpackages__",
+        "//packages/modules/Connectivity/dns/tests:__subpackages__",
         "//packages/modules/NeuralNetworks:__subpackages__",
         "//system/core/init",
         "//system/extras/partition_tools",
